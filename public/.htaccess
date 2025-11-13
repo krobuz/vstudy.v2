@@ -1,0 +1,11 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Nếu là file hoặc thư mục thật -> không rewrite
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Còn lại -> chuyển về index.php
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>

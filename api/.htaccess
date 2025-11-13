@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# Quan trọng: Set base URL là /api/
+RewriteBase /api/
+
+# Bỏ qua nếu là file hoặc thư mục thật
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Gửi MỌI THỨ (ví dụ: 'truonghoc') cho file index.php (trong api)
+RewriteRule ^(.*)$ index.php?/$1 [L,QSA]
